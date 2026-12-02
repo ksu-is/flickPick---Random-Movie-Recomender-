@@ -11,6 +11,40 @@ home_image = pygame.image.load("home_screen.png")
 
 # Resize image to fit screen
 home_image = pygame.transform.scale(home_image, (800, 450))
+screen.blit(home_image, (0, 0))
+
+# Button colors
+white = (255, 255, 255)
+purple = (120, 70, 180)
+
+# Create buttons
+movie_button = pygame.Rect(200, 280, 180, 60)
+tv_button = pygame.Rect(420, 280, 180, 60)
+
+# Draw buttons
+pygame.draw.rect(screen, purple, movie_button)
+pygame.draw.rect(screen, purple, tv_button)
+
+font = pygame.font.Font(None, 36)
+
+movie_text = font.render("Movies", True, white)
+tv_text = font.render("TV Shows", True, white)
+
+screen.blit(movie_text, (245, 298))
+screen.blit(tv_text, (455, 298))
+
+for event in pygame.event.get():
+
+    if event.type == pygame.QUIT:
+        running = False
+
+    if event.type == pygame.MOUSEBUTTONDOWN:
+
+        if movie_button.collidepoint(event.pos):
+            print("Movies selected!")
+
+        if tv_button.collidepoint(event.pos):
+            print("TV Shows selected!")
 
 #list of movies with their genre, year, and age rating
 movies = [
