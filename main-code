@@ -19,8 +19,8 @@ white = (255, 255, 255)
 purple = (120, 70, 180)
 
 # Create buttons
-movie_button = pygame.Rect(200, 280, 180, 60)
-tv_button = pygame.Rect(420, 280, 180, 60)
+movie_button = pygame.Rect(150, 350, 180, 60)
+tv_button = pygame.Rect(520, 350, 180, 60)
 
 # Font
 font = pygame.font.Font(None, 36)
