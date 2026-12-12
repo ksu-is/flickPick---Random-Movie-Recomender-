@@ -120,27 +120,6 @@ tvShows = [
     tvshow_40 = {"title": "Dance Moms", "genre": "Reality", "year": 10, "age_rating": "PG"},
 ]
 
-#asks the user questions
-def get_user_preferences():
-    
-    print("Welcome to the Mood Movie Recommendation System!")
-
-    motv = input("Do you want to watch a movie or a TV show? (Enter 'movie' or 'tv show'): ").strip().lower()
-    while motv not in ['movie', 'tv show']:
-        motv = input("Invalid choice. Please enter 'movie' or 'tv show': ").strip().lower() 
-    
-    preferred_genres = input("What type of movie are you in the mood for? (Separate by comma ex: Drama, Action): ")
-    preferred_genres = [genre.strip().capitalize() for genre in preferred_genres.split(',')]
-    
-    decade = int(input("What decade are you looking for? (ex: 70, 80, 90, 00, 10, 20): "))
-    while decade not in [50, 70, 80, 90, 00, 10, 20]:
-        decade = int(input("Invalid decade. Enter a valid decade (e.g., 70, 80, 90, 00, 10, 20): "))
-
-    age_ratings = input("What age ratings do you prefer? (Separate by comma ex: G, PG, PG-13, R): ")
-    age_ratings = [rating.strip().upper() for rating in age_ratings.split(',')]
-    
-    return motv, preferred_genres, decade, age_ratings
-
 #filters the database based on the answers
 def recommend_content(motv, preferred_genres, decade, age_ratings):
     recommended = []
@@ -151,29 +130,6 @@ def recommend_content(motv, preferred_genres, decade, age_ratings):
             content['year'] == decade and
             content['age_rating'] in age_ratings):
             recommended.append(content['title'])
-
-    return recommended
-
-#Returns the filtered movies to the user
-def main():
-    while True:  # Add a loop to allow rerunning the program
-        motv, preferred_genres, decade, age_ratings = get_user_preferences()
-        recommended = recommend_content(motv, preferred_genres, decade, age_ratings)
-        if recommended:
-            print(f"\nWe recommend watching these {motv}s!:")
-            for title in recommended:
-                print(title)
-        else:
-            print(f"\nNo {motv}s found that match your criteria.")
-
-        # Ask the user if they want to rerun the program
-        rerun = input("\nWould you like to make another search? (yes/no): ").strip().lower()
-        while rerun not in ['yes', 'no']:
-            rerun = input("Invalid input. Please enter 'yes' or 'no': ").strip().lower()
-
-        if rerun == 'no':  # Exit the loop if the user chooses not to rerun
-            print("Goodbye! Enjoy your movie or show!")
-            break
 
 # Main Pygame loop
 running = True
