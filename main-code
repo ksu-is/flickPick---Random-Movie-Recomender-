@@ -31,6 +31,7 @@ tv_final_screen = pygame.transform.scale(tv_final_screen, (800, 450))
 # Keep track of the current screen
 current_screen = "home"
 selected_content = None
+selected_genre = None
 
 # Button colors
 white = (255, 255, 255)
@@ -61,6 +62,9 @@ tv_genre_buttons = {
     "Reality": pygame.Rect(155, 345, 180, 60),
     "Sci-Fi": pygame.Rect(480, 250, 180, 60)
 }
+ # Final screen buttons
+home_result_button = pygame.Rect(5, 310, 150, 45)
+reshuffle_button = pygame.Rect(320, 400, 150, 45)
 
 # Font
 font = pygame.font.Font("fonts/FredokaOne-Regular.ttf", 36)
@@ -176,6 +180,7 @@ def recommend_content(motv, preferred_genres, decade, age_ratings):
 
     return recommended
 
+
 # Main Pygame loop
 running = True
 
@@ -186,38 +191,43 @@ while running:
             running = False
 
         if event.type == pygame.MOUSEBUTTONDOWN:
+
+            # HOME SCREEN BUTTONS
             if current_screen == "home":
                 if movie_button.collidepoint(event.pos):
                     current_screen = "movies"
                 elif tv_button.collidepoint(event.pos):
                     current_screen = "tv"
 
+            # GENRE SCREEN BUTTONS
             elif current_screen in ("movies", "tv"):
                 if back_button.collidepoint(event.pos):
                     current_screen = "home"
 
                 else:
-                    genre_buttons = (movie_genre_buttons
-                                     if current_screen == "movies"
-                                     else tv_genre_buttons)
+                    genre_buttons = (
+                        movie_genre_buttons
+                        if current_screen == "movies"
+                        else tv_genre_buttons
+                    )
 
                     for genre, button in genre_buttons.items():
                         if button.collidepoint(event.pos):
+                            selected_genre = genre
 
-                            # Choose the correct database
-                            database = movies if current_screen == "movies" else tvShows
+                            database = (
+                                movies if current_screen == "movies"
+                                else tvShows
+                            )
 
-                            # Find all movies or shows matching the genre
                             matching_content = [
                                 content for content in database
                                 if content["genre"] == genre
                             ]
 
-                            # Randomly select a result
                             if matching_content:
                                 selected_content = random.choice(matching_content)
 
-                                # Switch to the correct final screen
                                 if current_screen == "movies":
                                     current_screen = "movie_result"
                                 else:
@@ -225,6 +235,31 @@ while running:
 
                             else:
                                 print("No results found for:", genre)
+
+                            break
+
+            # FINAL RESULT SCREEN BUTTONS
+            elif current_screen in ("movie_result", "tv_result"):
+
+                if home_result_button.collidepoint(event.pos):
+                    current_screen = "home"
+                    selected_content = None
+                    selected_genre = None
+
+                elif reshuffle_button.collidepoint(event.pos):
+
+                    database = (
+                        movies if current_screen == "movie_result"
+                        else tvShows
+                    )
+
+                    matching_content = [
+                        content for content in database
+                        if content["genre"] == selected_genre
+                    ]
+
+                    if matching_content:
+                        selected_content = random.choice(matching_content)
 
     # Home screen
     if current_screen == "home":
@@ -262,6 +297,7 @@ while running:
         back_text = genre_font.render("Back", True, white)
         screen.blit(back_text, back_text.get_rect(center=back_button.center))
 
+   
     elif current_screen == "movie_result":
         screen.blit(movie_final_screen, (0, 0))
 
@@ -271,6 +307,16 @@ while running:
             )
             screen.blit(result_text, result_text.get_rect(center=(390, 180)))
 
+        # Draw Home and Reshuffle buttons
+        pygame.draw.rect(screen, purple, home_result_button, border_radius=5)
+        pygame.draw.rect(screen, purple, reshuffle_button, border_radius=5)
+
+        home_text = genre_font.render("Home", True, white)
+        reshuffle_text = genre_font.render("Reshuffle", True, white)
+
+        screen.blit(home_text, home_text.get_rect(center=home_result_button.center))
+        screen.blit(reshuffle_text, reshuffle_text.get_rect(center=reshuffle_button.center))
+
     elif current_screen == "tv_result":
         screen.blit(tv_final_screen, (0, 0))
 
@@ -279,6 +325,16 @@ while running:
                 selected_content["title"], True, dark_pink
             )
             screen.blit(result_text, result_text.get_rect(center=(390, 180)))
+
+        # Draw Home and Reshuffle buttons
+        pygame.draw.rect(screen, purple, home_result_button, border_radius=15)
+        pygame.draw.rect(screen, purple, reshuffle_button, border_radius=15)
+
+        home_text = genre_font.render("Home", True, white)
+        reshuffle_text = genre_font.render("Reshuffle", True, white)
+
+        screen.blit(home_text, home_text.get_rect(center=home_result_button.center))
+        screen.blit(reshuffle_text, reshuffle_text.get_rect(center=reshuffle_button.center))
 
     pygame.display.flip()
     clock.tick(60)
