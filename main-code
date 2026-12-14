@@ -35,22 +35,22 @@ tv_button = pygame.Rect(500, 300, 180, 60)
 
 # Movie genre buttons
 movie_genre_buttons = {
-    "Action": pygame.Rect(100, 150, 180, 60),
-    "Comedy": pygame.Rect(310, 150, 180, 60),
-    "Drama": pygame.Rect(520, 150, 180, 60),
-    "Horror": pygame.Rect(100, 250, 180, 60),
-    "Romance": pygame.Rect(310, 250, 180, 60),
-    "Sci-Fi": pygame.Rect(520, 250, 180, 60)
+    "Action": pygame.Rect(150, 150, 180, 60),
+    "Comedy": pygame.Rect(480, 345, 180, 60),
+    "Drama": pygame.Rect(470, 150, 180, 60),
+    "Horror": pygame.Rect(150, 250, 180, 60),
+    "Romance": pygame.Rect(155, 345, 180, 60),
+    "Sci-Fi": pygame.Rect(480, 250, 180, 60)
 }
 
 # TV show genre buttons
 tv_genre_buttons = {
-    "Action": pygame.Rect(100, 150, 180, 60),
-    "Comedy": pygame.Rect(310, 150, 180, 60),
-    "Drama": pygame.Rect(520, 150, 180, 60),
-    "Horror": pygame.Rect(100, 250, 180, 60),
-    "Romance": pygame.Rect(310, 250, 180, 60),
-    "Sci-Fi": pygame.Rect(520, 250, 180, 60)
+    "Animation": pygame.Rect(150, 150, 180, 60),
+    "Comedy": pygame.Rect(480, 345, 180, 60),
+    "Drama": pygame.Rect(470, 150, 180, 60),
+    "Crime": pygame.Rect(150, 250, 180, 60),
+    "Reality": pygame.Rect(155, 345, 180, 60),
+    "Sci-Fi": pygame.Rect(480, 250, 180, 60)
 }
 
 # Font
