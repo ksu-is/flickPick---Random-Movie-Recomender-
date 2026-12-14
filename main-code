@@ -10,10 +10,6 @@ pygame.display.set_caption("FlickPick")
 # Game clock
 clock = pygame.time.Clock()
 
-# Load home screen image
-home_image = pygame.image.load("home_screennew.png")
-home_image = pygame.transform.scale(home_image, (800, 450))
-
 # Load screen images
 home_screen = pygame.image.load("home_screennew.png")
 home_screen = pygame.transform.scale(home_screen, (800, 450))
@@ -27,14 +23,15 @@ tv_genre_screen = pygame.transform.scale(tv_genre_screen, (800, 450))
 # Keep track of the current screen
 current_screen = "home"
 
+
 # Button colors
 white = (255, 255, 255)
-purple = (100, 50, 150)
+purple = (223, 153, 255)
 pink = (222, 49, 99)
 
 # Create buttons
-movie_button = pygame.Rect(170, 300, 180, 60)
-tv_button = pygame.Rect(540, 300, 180, 60)
+movie_button = pygame.Rect(120, 300, 180, 60)
+tv_button = pygame.Rect(500, 300, 180, 60)
 
 # Movie genre buttons
 movie_genre_buttons = {
@@ -58,9 +55,11 @@ tv_genre_buttons = {
 
 # Font
 font = pygame.font.Font("fonts/FredokaOne-Regular.ttf", 36)
+genre_font = pygame.font.Font("fonts/FredokaOne-Regular.ttf", 24)
 
 movie_text = font.render("Movies", True, white)
 tv_text = font.render("TV Shows", True, white)
+back_button = pygame.Rect(20, 20, 100, 50)
 
 #list of movies with their genre, year, and age rating
 # genres are horror, action, drama, sci-fi, comedy, and romance
@@ -165,41 +164,72 @@ def recommend_content(motv, preferred_genres, decade, age_ratings):
             content['age_rating'] in age_ratings):
             recommended.append(content['title'])
 
+    return recommended
+
 # Main Pygame loop
 running = True
 
 while running:
-
     # Check for events
     for event in pygame.event.get():
-
         if event.type == pygame.QUIT:
             running = False
 
         if event.type == pygame.MOUSEBUTTONDOWN:
+            if current_screen == "home":
+                if movie_button.collidepoint(event.pos):
+                    current_screen = "movies"
+                elif tv_button.collidepoint(event.pos):
+                    current_screen = "tv"
 
-            if movie_button.collidepoint(event.pos):
-                print("Movies selected!")
+            elif current_screen in ("movies", "tv"):
+                if back_button.collidepoint(event.pos):
+                    current_screen = "home"
+                else:
+                    genre_buttons = (movie_genre_buttons
+                                     if current_screen == "movies"
+                                     else tv_genre_buttons)
+                    for genre, button in genre_buttons.items():
+                        if button.collidepoint(event.pos):
+                            print(current_screen, "genre selected:", genre)
 
-            if tv_button.collidepoint(event.pos):
-                print("TV Shows selected!")
+    # Home screen
+    if current_screen == "home":
+        screen.blit(home_screen, (0, 0))
 
-    # Draw home screen
-    screen.blit(movie_text, movie_text.get_rect(center=movie_button.center))
-    screen.blit(tv_text, tv_text.get_rect(center=tv_button.center))
+        pygame.draw.rect(screen, purple, movie_button, border_radius=15)
+        pygame.draw.rect(screen, purple, tv_button, border_radius=15)
 
-    # Draw buttons
-    pygame.draw.rect(screen, pink, movie_button)
-    pygame.draw.rect(screen, pink, tv_button)
+        screen.blit(movie_text, movie_text.get_rect(center=movie_button.center))
+        screen.blit(tv_text, tv_text.get_rect(center=tv_button.center))
 
-    # Draw button text
-    screen.blit(movie_text, (245, 298))
-    screen.blit(tv_text, (455, 298))
+    # Movie genre screen
+    elif current_screen == "movies":
+        screen.blit(movie_genre_screen, (0, 0))
 
-    # Update display
+        for genre, button in movie_genre_buttons.items():
+            pygame.draw.rect(screen, purple, button, border_radius=15)
+            text = genre_font.render(genre, True, white)
+            screen.blit(text, text.get_rect(center=button.center))
+
+        pygame.draw.rect(screen, purple, back_button, border_radius=10)
+        back_text = genre_font.render("Back", True, white)
+        screen.blit(back_text, back_text.get_rect(center=back_button.center))
+
+    # TV genre screen
+    elif current_screen == "tv":
+        screen.blit(tv_genre_screen, (0, 0))
+
+        for genre, button in tv_genre_buttons.items():
+            pygame.draw.rect(screen, purple, button, border_radius=15)
+            text = genre_font.render(genre, True, white)
+            screen.blit(text, text.get_rect(center=button.center))
+
+        pygame.draw.rect(screen, purple, back_button, border_radius=10)
+        back_text = genre_font.render("Back", True, white)
+        screen.blit(back_text, back_text.get_rect(center=back_button.center))
+
     pygame.display.flip()
-
-    # Limit frame rate
     clock.tick(60)
 
 # Close Pygame
