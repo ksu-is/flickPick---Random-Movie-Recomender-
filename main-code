@@ -23,7 +23,7 @@ movie_button = pygame.Rect(170, 300, 180, 60)
 tv_button = pygame.Rect(540, 300, 180, 60)
 
 # Font
-font = pygame.font.Font(None, 36)
+font = pygame.font.Font("fonts/Fredoka-VariableFont_wdth,wght.ttf", 36)
 
 movie_text = font.render("Movies", True, white)
 tv_text = font.render("TV Shows", True, white)
