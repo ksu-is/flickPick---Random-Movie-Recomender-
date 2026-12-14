@@ -14,6 +14,19 @@ clock = pygame.time.Clock()
 home_image = pygame.image.load("home_screen.png")
 home_image = pygame.transform.scale(home_image, (800, 450))
 
+# Load screen images
+home_screen = pygame.image.load("home_screen.png")
+home_screen = pygame.transform.scale(home_screen, (800, 450))
+
+movie_genre_screen = pygame.image.load("movie_genrescreen.png")
+movie_genre_screen = pygame.transform.scale(movie_genre_screen, (800, 450))
+
+tv_genre_screen = pygame.image.load("tvshow_genrescreen.png")
+tv_genre_screen = pygame.transform.scale(tv_genre_screen, (800, 450))
+
+# Keep track of the current screen
+current_screen = "home"
+
 # Button colors
 white = (255, 255, 255)
 purple = (120, 70, 180)
@@ -21,6 +34,26 @@ purple = (120, 70, 180)
 # Create buttons
 movie_button = pygame.Rect(170, 300, 180, 60)
 tv_button = pygame.Rect(540, 300, 180, 60)
+
+# Movie genre buttons
+movie_genre_buttons = {
+    "Action": pygame.Rect(100, 150, 180, 60),
+    "Comedy": pygame.Rect(310, 150, 180, 60),
+    "Drama": pygame.Rect(520, 150, 180, 60),
+    "Horror": pygame.Rect(100, 250, 180, 60),
+    "Romance": pygame.Rect(310, 250, 180, 60),
+    "Sci-Fi": pygame.Rect(520, 250, 180, 60)
+}
+
+# TV show genre buttons
+tv_genre_buttons = {
+    "Action": pygame.Rect(100, 150, 180, 60),
+    "Comedy": pygame.Rect(310, 150, 180, 60),
+    "Drama": pygame.Rect(520, 150, 180, 60),
+    "Horror": pygame.Rect(100, 250, 180, 60),
+    "Romance": pygame.Rect(310, 250, 180, 60),
+    "Sci-Fi": pygame.Rect(520, 250, 180, 60)
+}
 
 # Font
 font = pygame.font.Font("fonts/Fredoka-VariableFont_wdth,wght.ttf", 36)
@@ -151,7 +184,8 @@ while running:
                 print("TV Shows selected!")
 
     # Draw home screen
-    screen.blit(home_image, (0, 0))
+    screen.blit(movie_text, movie_text.get_rect(center=movie_button.center))
+    screen.blit(tv_text, tv_text.get_rect(center=tv_button.center))
 
     # Draw buttons
     pygame.draw.rect(screen, purple, movie_button)
